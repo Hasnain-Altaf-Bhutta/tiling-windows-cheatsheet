@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiling Window Manager for Windows 11 – Beginner's Cheat Sheet</title>
+<meta name="description" content="A beginner's cheat sheet for tiling windows on Windows 11: what a tiling window manager does, how to install one, the shortcuts to learn first, and fixes for common problems.">
+<style>
+  :root {
+    --bg: #F1F4EF;
+    --card: #FFFFFF;
+    --text: #1F2620;
+    --muted: #5B665C;
+    --accent: #2F7D4F;
+    --accent-soft: #E1EFE5;
+    --border: #D5DDD5;
+    --h1-size: 40px;
+    --h2-size: 26px;
+    --h3-size: 20px;
+    --body-size: 17px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: var(--body-size);
+    line-height: 1.7;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+  header { text-align: center; margin-bottom: 32px; }
+  h1 { font-size: var(--h1-size); line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: var(--h2-size); margin: 36px 0 12px; }
+  h3 { font-size: var(--h3-size); margin: 20px 0 8px; }
+  .lead { color: var(--muted); font-size: 19px; margin: 0; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+  a { color: var(--accent); font-weight: 600; }
+  code {
+    background: var(--accent-soft);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+  th { background: var(--accent-soft); }
+  .tip {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 8px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 48px; }
+  @media (max-width: 600px) {
+    :root { --h1-size: 30px; --h2-size: 22px; --h3-size: 18px; --body-size: 16px; }
+    h1, h2, h3, p { text-align: center; }
+    .wrap { padding: 28px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Tiling Windows on Windows 11: A Beginner's Cheat Sheet</h1>
+    <p class="lead">Stop dragging and resizing. Let your windows arrange themselves.</p>
+  </header>
+
+  <div class="card">
+    <p>Windows 11 has Snap Layouts, but if you keep ten apps open at once, snapping by hand still gets tiring. A <strong>tiling window manager</strong> takes over that job: every new window is placed next to the others automatically, nothing overlaps, and you move between apps with the keyboard instead of the mouse.</p>
+    <p>One of the most popular free choices is GlazeWM, an open-source tool inspired by the Linux window manager i3. For a full walkthrough with screenshots, read this <a href="https://glazewm.com/">GlazeWM download and setup guide</a>.</p>
+  </div>
+
+  <h2>Snap Layouts vs a Tiling Window Manager</h2>
+  <table>
+    <tr><th>Feature</th><th>Snap Layouts</th><th>Tiling WM</th></tr>
+    <tr><td>Arranges new windows automatically</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Full keyboard control</td><td>Partly</td><td>Yes</td></tr>
+    <tr><td>Separate workspaces per task</td><td>Virtual desktops only</td><td>Yes, numbered</td></tr>
+    <tr><td>Custom gaps and rules per app</td><td>No</td><td>Yes</td></tr>
+  </table>
+
+  <h2>Getting Started in 4 Steps</h2>
+  <h3>1. Install</h3>
+  <p>Open PowerShell and run <code>winget install GlazeWM</code>, or download the installer from the project's GitHub releases page.</p>
+  <h3>2. Launch</h3>
+  <p>Start the app. Your open windows tile straight away.</p>
+  <h3>3. Learn five shortcuts</h3>
+  <p>You only need a handful of keys on day one:</p>
+  <table>
+    <tr><th>Action</th><th>Shortcut</th></tr>
+    <tr><td>Move focus between windows</td><td>Alt + H / J / K / L</td></tr>
+    <tr><td>Move the focused window</td><td>Alt + Shift + H / J / K / L</td></tr>
+    <tr><td>Go to workspace 1–9</td><td>Alt + 1–9</td></tr>
+    <tr><td>Send window to a workspace</td><td>Alt + Shift + 1–9</td></tr>
+    <tr><td>Toggle floating mode</td><td>Alt + Shift + Space</td></tr>
+  </table>
+  <p>Shortcuts can change between versions, so check your config file if a key doesn't respond.</p>
+  <h3>4. Customize</h3>
+  <p>Settings live in a <code>config.yaml</code> file in the <code>.glzr\glazewm</code> folder of your user profile. Change gaps, keybindings and window rules there, save, and reload the config.</p>
+
+  <h2>Common Problems and Quick Fixes</h2>
+  <ul>
+    <li><strong>An app won't tile:</strong> add a window rule for it in the config to manage or ignore it.</li>
+    <li><strong>A shortcut clashes with another program:</strong> remap it in <code>config.yaml</code>.</li>
+    <li><strong>Gaps look wrong on a second monitor:</strong> adjust the inner and outer gap values.</li>
+    <li><strong>Games act strangely:</strong> set the game window to floating or ignore it with a rule.</li>
+  </ul>
+
+  <div class="tip">
+    <strong>Tip:</strong> Spend the first week with only three or four windows open. Once the focus and workspace shortcuts feel natural, you'll rarely reach for the mouse to manage windows again.
+  </div>
+
+  <h2>Who Should Try It?</h2>
+  <p>Developers, writers, traders and anyone who keeps a browser, an editor and a chat app open side by side will notice the difference within a few days. It's free, lightweight and easy to remove if it isn't for you. Step-by-step help for every stage is in the <a href="https://glazewm.com/">GlazeWM guide</a>.</p>
+
+  <footer>
+    <p>An independent beginner's cheat sheet. GlazeWM is developed by Glzr Software; source code at <a href="https://github.com/glzr-io/glazewm">github.com/glzr-io/glazewm</a>.</p>
+  </footer>
+
+</div>
+</body>
+</html>
